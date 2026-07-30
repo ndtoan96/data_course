@@ -1,0 +1,7 @@
+[tasks.build]
+description = "Build image"
+run = "podman build -t imdb-postgres ."
+
+[tasks.run]
+description = "Run container"
+run = "podman run --name imdb-postgres -d -p 5432:5432 -v imdb_data:/var/lib/postgres imdb-postgres"
